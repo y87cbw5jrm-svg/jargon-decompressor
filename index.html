@@ -79,6 +79,7 @@ form { display: grid; gap: 12px; }
 .chip .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--stone); }
 .claude-note { margin: 0; font-size: 14px; color: var(--muted); max-width: 62ch; }
 .claude-note.off { color: var(--warn); }
+.claude-note a { color: inherit; font-weight: 600; }
 
 /* result */
 .status { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; font-size: 16px; color: var(--muted); min-height: 0; }
@@ -1252,7 +1253,16 @@ function updateNote() {
   const el = $("claudeNote");
   if (sampleState === "off") {
     el.classList.add("off");
-    el.textContent = "Claude can't be reached from this view, so only the built-in examples (marked with a dot) work. Open the page on claude.ai to look up any term.";
+    if (window.claude) {
+      el.textContent = "Claude can't be reached from this view, so only the built-in examples (marked with a dot) work. Open the page on claude.ai to look up any term.";
+    } else {
+      // A copy of the page outside claude.ai: link to the claude.ai version, where visitors sign in.
+      const a = document.createElement("a");
+      a.href = "https://claude.ai/artifact/DFFhjiWq3f7fx1Rp988Tzy";
+      a.textContent = "Open it in Claude";
+      el.textContent = "Lookups run on Claude, so here only the built-in examples (marked with a dot) work. ";
+      el.append(a, " and sign in with your Claude account to look up any term.");
+    }
   }
 }
 

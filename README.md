@@ -5,5 +5,6 @@
 ## Running it
 
 It's a single file, `index.html`. Two parts of it work only on claude.ai: the explanations it asks Claude
-for, and the word list it shares between visitors. Anywhere else, such as opening the file in a browser
-or GitHub Pages, those parts are switched off.
+for, and the word list it shares between visitors. Anywhere else, such as the live site or the file
+opened in a browser, those parts are switched off, and the page links to its claude.ai version, where
+visitors sign in with their own Claude account to use them.
